@@ -1,11 +1,11 @@
-# Render blueprint: a Node web service with a persistent disk for receipt uploads and nightly
-# backups. The database is MongoDB (for example a free MongoDB Atlas cluster): paste its
-# connection string into MONGODB_URI in the Render dashboard. Secrets are never stored here.
+﻿# Render blueprint: a Node web service on the free plan. Receipt uploads and backups are kept on the
+# instance's temporary disk, so they are lost on restart; switch to plan: starter and add a disk to keep them.
+# The database is MongoDB (for example a free MongoDB Atlas cluster): paste its connection string into MONGODB_URI in the Render dashboard. Secrets are never stored here.
 services:
   - type: web
     name: dawacheck
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -19,9 +19,9 @@ services:
       - key: MONGODB_DB
         value: dawacheck
       - key: UPLOAD_DIR
-        value: /var/data/uploads
+        value: uploads
       - key: BACKUP_DIR
-        value: /var/data/backups
+        value: backups
       - key: APP_URL
         sync: false
       - key: SMTP_HOST
@@ -34,7 +34,3 @@ services:
         sync: false
       - key: MAIL_FROM
         sync: false
-    disk:
-      name: dawacheck-data
-      mountPath: /var/data
-      sizeGB: 1
