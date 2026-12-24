@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+<rect width="1440" height="900" fill="#fafcfa"/>
+<text x="76" y="46" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#283d39" text-anchor="start">01 · HOME / LANDING</text>
+<text x="76" y="70" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#84938d" text-anchor="start">Low-fidelity wireframe · primary entry to medicine search</text>
+<path d="M76 86L1364 86" stroke="#d9e2dc" stroke-width="1"/>
+<rect x="76" y="102" width="1288" height="72" rx="13" fill="#ffffff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="98" y="118" width="36" height="36" rx="9" fill="#b2dbcd" stroke="#c7d3cc" stroke-width="1"/>
+<text x="147" y="143" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">DAWACHECK / LOGO</text>
+<text x="595" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Home</text>
+<text x="684" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Medicines</text>
+<text x="818" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Map</text>
+<text x="912" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Guides</text>
+<text x="1020" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">About</text>
+<rect x="1210" y="117" width="133" height="41" rx="9" fill="#d3e6dc" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1277" y="142" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#526c61" text-anchor="middle">Sign in</text>
+<rect x="76" y="197" width="1288" height="430" rx="18" fill="#f0f5f1" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="119" y="238" width="285" height="30" rx="12" fill="#e5eeea" stroke="#c7d3cc" stroke-width="1"/>
+<text x="137" y="258" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="600" fill="#526c61" text-anchor="start">Trust / location indicator</text>
+<text x="120" y="330" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#526c61" text-anchor="start">Main value proposition heading</text>
+<rect x="120" y="353" width="510" height="15" rx="10" fill="#e4eae6" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="120" y="378" width="435" height="15" rx="10" fill="#e4eae6" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="120" y="434" width="532" height="66" rx="12" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<text x="147" y="475" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="500" fill="#526c61" text-anchor="start">Search field / medicine or ingredient</text>
+<rect x="505" y="443" width="136" height="48" rx="8" fill="#b3dac8" stroke="#c7d3cc" stroke-width="1"/>
+<text x="573" y="472" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#526c61" text-anchor="middle">SEARCH</text>
+<rect x="120" y="529" width="162" height="31" rx="10" fill="#ddeae2" stroke="#c7d3cc" stroke-width="1"/>
+<text x="201" y="549" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#526c61" text-anchor="middle">Verified price concept</text>
+<rect x="307" y="529" width="162" height="31" rx="10" fill="#ddeae2" stroke="#c7d3cc" stroke-width="1"/>
+<text x="388" y="549" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#526c61" text-anchor="middle">Exact-match options</text>
+<rect x="485" y="529" width="162" height="31" rx="10" fill="#ddeae2" stroke="#c7d3cc" stroke-width="1"/>
+<text x="566" y="549" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#526c61" text-anchor="middle">Pharmacy map</text>
+<rect x="775" y="223" width="536" height="357" rx="10" fill="#e3ebe5" stroke="#c7d3cc" stroke-width="1"/>
+<path d="M787 235L1299 568" stroke="#d9e2dc" stroke-width="1"/>
+<path d="M1299 235L787 568" stroke="#d9e2dc" stroke-width="1"/>
+<rect x="978.0" y="386.5" width="130" height="30" rx="6" fill="#fafcfa" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1043.0" y="406.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#8ba099" text-anchor="middle">Price-comparison hero graphic</text>
+<text x="78" y="673" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#526c61" text-anchor="start">Key value propositions / features</text>
+<rect x="76" y="704" width="295" height="118" rx="12" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="93" y="720" width="34" height="34" rx="7" fill="#d3e5d9" stroke="#c7d3cc" stroke-width="1"/>
+<text x="92" y="782" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">Price clarity</text>
+<rect x="92" y="794" width="216" height="9" rx="10" fill="#e4eae6" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="407" y="704" width="295" height="118" rx="12" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="424" y="720" width="34" height="34" rx="7" fill="#d3e5d9" stroke="#c7d3cc" stroke-width="1"/>
+<text x="423" y="782" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">Medicine alternatives</text>
+<rect x="423" y="794" width="216" height="9" rx="10" fill="#e4eae6" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="738" y="704" width="295" height="118" rx="12" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="755" y="720" width="34" height="34" rx="7" fill="#d3e5d9" stroke="#c7d3cc" stroke-width="1"/>
+<text x="754" y="782" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">Reported pharmacy stock</text>
+<rect x="754" y="794" width="216" height="9" rx="10" fill="#e4eae6" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="1069" y="704" width="295" height="118" rx="12" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="1086" y="720" width="34" height="34" rx="7" fill="#d3e5d9" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1085" y="782" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">Saved medicines</text>
+<rect x="1085" y="794" width="216" height="9" rx="10" fill="#e4eae6" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="76" y="854" width="1288" height="28" rx="8" fill="#e2eae5" stroke="#c7d3cc" stroke-width="1"/>
+<text x="720" y="873" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#526c61" text-anchor="middle">Footer: navigation + prototype disclaimer</text>
+</svg>

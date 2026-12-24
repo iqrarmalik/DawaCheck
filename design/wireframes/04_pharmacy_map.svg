@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+<rect width="1440" height="900" fill="#fafcfa"/>
+<text x="76" y="46" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#283d39" text-anchor="start">04 · PHARMACY MAP &amp; STOCK REPORTS</text>
+<text x="76" y="70" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#84938d" text-anchor="start">Low-fidelity wireframe · city controls, reports and clickable markers</text>
+<path d="M76 86L1364 86" stroke="#d9e2dc" stroke-width="1"/>
+<rect x="76" y="102" width="1288" height="72" rx="13" fill="#ffffff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="98" y="118" width="36" height="36" rx="9" fill="#b2dbcd" stroke="#c7d3cc" stroke-width="1"/>
+<text x="147" y="143" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">DAWACHECK / LOGO</text>
+<text x="595" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Home</text>
+<text x="684" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Medicines</text>
+<text x="818" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Map</text>
+<text x="912" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Guides</text>
+<text x="1020" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">About</text>
+<rect x="1210" y="117" width="133" height="41" rx="9" fill="#d3e6dc" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1277" y="142" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#526c61" text-anchor="middle">Sign in</text>
+<text x="80" y="221" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Home  &gt;  Pharmacy map</text>
+<text x="80" y="280" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#526c61" text-anchor="start">Find reported availability near you</text>
+<text x="80" y="307" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#526c61" text-anchor="start">Time-stamped community reports, not guaranteed stock</text>
+<rect x="80" y="332" width="1280" height="74" rx="13" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="106" y="344" width="374" height="50" rx="8" fill="#edf3ee" stroke="#c7d3cc" stroke-width="1"/>
+<text x="126" y="375" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">CITY SELECTOR</text>
+<rect x="534" y="344" width="374" height="50" rx="8" fill="#edf3ee" stroke="#c7d3cc" stroke-width="1"/>
+<text x="554" y="375" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">MEDICINE SELECTOR</text>
+<rect x="957" y="344" width="374" height="50" rx="8" fill="#edf3ee" stroke="#c7d3cc" stroke-width="1"/>
+<text x="977" y="375" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">STOCK FILTER</text>
+<rect x="80" y="423" width="360" height="395" rx="15" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<text x="106" y="454" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#526c61" text-anchor="start">Pharmacy report list</text>
+<rect x="101" y="474" width="318" height="80" rx="10" fill="#f0f5f1" stroke="#c7d3cc" stroke-width="1"/>
+<text x="116" y="501" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#526c61" text-anchor="start">Pharmacy 1</text>
+<text x="116" y="525" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="500" fill="#526c61" text-anchor="start">Area · last reported X min ago</text>
+<rect x="331" y="490" width="70" height="22" rx="7" fill="#c5dfce" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="101" y="565" width="318" height="80" rx="10" fill="#f0f5f1" stroke="#c7d3cc" stroke-width="1"/>
+<text x="116" y="592" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#526c61" text-anchor="start">Pharmacy 2</text>
+<text x="116" y="616" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="500" fill="#526c61" text-anchor="start">Area · last reported X min ago</text>
+<rect x="331" y="581" width="70" height="22" rx="7" fill="#c5dfce" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="101" y="656" width="318" height="80" rx="10" fill="#f0f5f1" stroke="#c7d3cc" stroke-width="1"/>
+<text x="116" y="683" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#526c61" text-anchor="start">Pharmacy 3</text>
+<text x="116" y="707" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="500" fill="#526c61" text-anchor="start">Area · last reported X min ago</text>
+<rect x="331" y="672" width="70" height="22" rx="7" fill="#c5dfce" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="106" y="756" width="308" height="40" rx="8" fill="#d6e9dc" stroke="#c7d3cc" stroke-width="1"/>
+<text x="259" y="783" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="middle">ADD STOCK REPORT</text>
+<rect x="456" y="423" width="904" height="395" rx="10" fill="#e3ebe5" stroke="#c7d3cc" stroke-width="1"/>
+<path d="M468 435L1348 806" stroke="#d9e2dc" stroke-width="1"/>
+<path d="M1348 435L468 806" stroke="#d9e2dc" stroke-width="1"/>
+<rect x="843.0" y="605.5" width="130" height="30" rx="6" fill="#fafcfa" stroke="#c7d3cc" stroke-width="1"/>
+<text x="908.0" y="625.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#8ba099" text-anchor="middle">Map with selectable stock pins</text>
+<rect x="694" y="566" width="35" height="35" rx="18" fill="#bfdac8" stroke="#c7d3cc" stroke-width="1"/>
+<text x="711" y="590" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#526c61" text-anchor="middle">●</text>
+<rect x="1082" y="557" width="35" height="35" rx="18" fill="#bfdac8" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1099" y="581" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#526c61" text-anchor="middle">●</text>
+<rect x="914" y="690" width="35" height="35" rx="18" fill="#bfdac8" stroke="#c7d3cc" stroke-width="1"/>
+<text x="931" y="714" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#526c61" text-anchor="middle">●</text>
+<rect x="76" y="854" width="1288" height="28" rx="8" fill="#e2eae5" stroke="#c7d3cc" stroke-width="1"/>
+<text x="720" y="873" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#526c61" text-anchor="middle">Footer: navigation + prototype disclaimer</text>
+</svg>

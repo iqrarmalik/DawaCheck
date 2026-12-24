@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+<rect width="1440" height="900" fill="#fafcfa"/>
+<text x="76" y="46" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" fill="#283d39" text-anchor="start">03 · MEDICINE DETAILS &amp; ALTERNATIVES</text>
+<text x="76" y="70" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="400" fill="#84938d" text-anchor="start">Low-fidelity wireframe · medicine data, equivalents, pharmacy access</text>
+<path d="M76 86L1364 86" stroke="#d9e2dc" stroke-width="1"/>
+<rect x="76" y="102" width="1288" height="72" rx="13" fill="#ffffff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="98" y="118" width="36" height="36" rx="9" fill="#b2dbcd" stroke="#c7d3cc" stroke-width="1"/>
+<text x="147" y="143" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#526c61" text-anchor="start">DAWACHECK / LOGO</text>
+<text x="595" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Home</text>
+<text x="684" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Medicines</text>
+<text x="818" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Map</text>
+<text x="912" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">Guides</text>
+<text x="1020" y="143" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="600" fill="#526c61" text-anchor="start">About</text>
+<rect x="1210" y="117" width="133" height="41" rx="9" fill="#d3e6dc" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1277" y="142" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#526c61" text-anchor="middle">Sign in</text>
+<text x="80" y="212" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Home  &gt;  Medicines  &gt;  Medicine details</text>
+<rect x="80" y="234" width="1280" height="290" rx="16" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<rect x="106" y="254" width="395" height="250" rx="10" fill="#e3ebe5" stroke="#c7d3cc" stroke-width="1"/>
+<path d="M118 266L489 492" stroke="#d9e2dc" stroke-width="1"/>
+<path d="M489 266L118 492" stroke="#d9e2dc" stroke-width="1"/>
+<rect x="238.5" y="364.0" width="130" height="30" rx="6" fill="#fafcfa" stroke="#c7d3cc" stroke-width="1"/>
+<text x="303.5" y="384.0" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#8ba099" text-anchor="middle">Illustrative product</text>
+<text x="546" y="273" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#526c61" text-anchor="start">SAMPLE / CATEGORY</text>
+<text x="545" y="325" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" fill="#526c61" text-anchor="start">Medicine brand name</text>
+<text x="547" y="352" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="#526c61" text-anchor="start">Active ingredient · Strength · Form</text>
+<rect x="548" y="379" width="105" height="31" rx="7" fill="#edf2ee" stroke="#c7d3cc" stroke-width="1"/>
+<text x="600.5" y="399" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#526c61" text-anchor="middle">Dosage form</text>
+<rect x="666" y="379" width="110" height="31" rx="7" fill="#edf2ee" stroke="#c7d3cc" stroke-width="1"/>
+<text x="721.0" y="399" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#526c61" text-anchor="middle">Pack size</text>
+<rect x="791" y="379" width="145" height="31" rx="7" fill="#edf2ee" stroke="#c7d3cc" stroke-width="1"/>
+<text x="863.5" y="399" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="600" fill="#526c61" text-anchor="middle">Price source</text>
+<text x="548" y="467" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700" fill="#526c61" text-anchor="start">Rs 000</text>
+<rect x="1100" y="440" width="205" height="48" rx="9" fill="#beddd0" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1200" y="468" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="middle">SAVE MEDICINE</text>
+<rect x="80" y="550" width="876" height="268" rx="16" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<text x="107" y="585" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" fill="#526c61" text-anchor="start">Equivalent medicines: matching ingredient + strength + form</text>
+<text x="108" y="621" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">Medicine</text>
+<text x="454" y="621" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">Price / unit</text>
+<text x="639" y="621" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">Pack price</text>
+<text x="795" y="621" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="start">Savings</text>
+<rect x="106" y="642" width="820" height="45" rx="5" fill="#f2f6f2" stroke="#c7d3cc" stroke-width="1"/>
+<text x="125" y="669" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Example option (current)</text>
+<text x="470" y="669" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Rs 00</text>
+<text x="645" y="669" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Rs 000</text>
+<text x="808" y="669" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Save Rs 00</text>
+<rect x="106" y="696" width="820" height="45" rx="5" fill="#f2f6f2" stroke="#c7d3cc" stroke-width="1"/>
+<text x="125" y="723" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Example option</text>
+<text x="470" y="723" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Rs 00</text>
+<text x="645" y="723" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Rs 000</text>
+<text x="808" y="723" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Save Rs 00</text>
+<rect x="106" y="750" width="820" height="45" rx="5" fill="#f2f6f2" stroke="#c7d3cc" stroke-width="1"/>
+<text x="125" y="777" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Example option</text>
+<text x="470" y="777" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Rs 00</text>
+<text x="645" y="777" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Rs 000</text>
+<text x="808" y="777" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" fill="#526c61" text-anchor="start">Save Rs 00</text>
+<rect x="980" y="550" width="380" height="268" rx="16" fill="#d3e9de" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1007" y="585" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" fill="#526c61" text-anchor="start">Potential saving</text>
+<text x="1007" y="649" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="700" fill="#526c61" text-anchor="start">Rs 000</text>
+<rect x="1007" y="740" width="324" height="54" rx="10" fill="#fff" stroke="#c7d3cc" stroke-width="1"/>
+<text x="1169" y="772" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#526c61" text-anchor="middle">VIEW PHARMACY MAP</text>
+<rect x="76" y="854" width="1288" height="28" rx="8" fill="#e2eae5" stroke="#c7d3cc" stroke-width="1"/>
+<text x="720" y="873" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="600" fill="#526c61" text-anchor="middle">Footer: navigation + prototype disclaimer</text>
+</svg>
