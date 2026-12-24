@@ -112,6 +112,19 @@ must never be committed. The important ones:
 | `SEED_SAMPLE_DATA` | `false` starts with an empty database instead of loading the sample dataset. |
 | `SEED_SAMPLE_ACTIVITY` | `false` loads the sample catalogue without the sample community reports. |
 
+## Live site and repository
+
+- **Repository:** https://github.com/iqrarmalik/DawaCheck
+- **Live site:** https://spin-ran-luis-testimonials.trycloudflare.com
+
+The live site runs on a team member's computer (Node.js + MongoDB Community Server) and is published at a public
+HTTPS address with a free **Cloudflare Tunnel**. It works while that computer is on. The address changes each time
+the tunnel restarts; to publish your own copy:
+
+1. Start DawaCheck as above (`npm start`, it listens on <http://localhost:5173>).
+2. Download `cloudflared` from <https://github.com/cloudflare/cloudflared/releases> (no account needed).
+3. Run `cloudflared tunnel --url http://localhost:5173` and open the `https://....trycloudflare.com` address it prints.
+
 ## Deploying (Render)
 
 1. Push the repository to GitHub (the `.gitignore` keeps `node_modules`, `.env`, `uploads/` and `backups/` out).

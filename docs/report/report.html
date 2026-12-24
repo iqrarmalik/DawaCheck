@@ -45,7 +45,7 @@
     <small>CS344 Web Engineering · Semester Project · Implementation Report</small>
     <h1>DawaCheck — Medicine Price and Generic Alternative Finder</h1>
     <div class="meta"><b>Team:</b> Ali Ahmad (504418) · Iqrar ur Rehman (510188) &nbsp;|&nbsp; <b>Instructor:</b> Naeema Asif</div>
-    <div class="meta"><b>Repository:</b> ______________________________________ &nbsp;|&nbsp; <b>Live site:</b> ______________________________</div>
+    <div class="meta"><b>Repository:</b> https://github.com/iqrarmalik/DawaCheck &nbsp;|&nbsp; <b>Live site:</b> https://spin-ran-luis-testimonials.trycloudflare.com</div>
   </div>
   <div class="badge">Node.js · Express<br/>MongoDB · Leaflet<br/>English / اردو</div>
 </div>
@@ -79,7 +79,7 @@ measured; details are in <code>docs/REQUIREMENTS.md</code>. The interface keeps 
   <tr><td>Email</td><td>Nodemailer (any SMTP provider)</td><td>OTP codes, price and restock alerts; in development emails are printed and listed in the admin outbox.</td></tr>
   <tr><td>Security</td><td>helmet, bcryptjs, multer</td><td>Security headers and Content-Security-Policy; password hashing; size-limited uploads.</td></tr>
   <tr><td>Testing</td><td>node:test, Playwright, Lighthouse, autocannon</td><td>API and unit tests on a temporary MongoDB database; browser checks; performance and accessibility audits; load test.</td></tr>
-  <tr><td>Hosting</td><td>Render web service + MongoDB Atlas (<code>render.yaml</code>)</td><td>HTTPS by default, deploys from GitHub; the database URL is a setting, so any Node 22 host works.</td></tr>
+  <tr><td>Hosting</td><td>Node server + MongoDB, published through a Cloudflare Tunnel; Render + Atlas blueprint ready (<code>render.yaml</code>)</td><td>The tunnel gives a public HTTPS address without an account; the database URL is a setting, so the same code runs on Render or any Node 22 host.</td></tr>
 </table>
 <p style="font-size:8.8pt;color:var(--muted)">Libraries are cited in the README. Fonts: Plus Jakarta Sans, DM Sans, Noto Naskh Arabic (Google Fonts). Map data © OpenStreetMap contributors.</p>
 
@@ -173,14 +173,14 @@ cannot be in the future; CSV rows are checked one by one with line numbers.</p>
 
 <h2>5. Version control</h2>
 <ul>
-  <li><b>Repository:</b> GitHub (link on the cover). Branches per feature (for example <code>feature/search</code>, <code>feature/admin-csv</code>),
-      merged into <code>main</code> through pull requests reviewed by the other member.</li>
-  <li><b>Commit messages</b> describe the change in the imperative (“Add CSV price preview”, “Fix 72-hour report filter”).</li>
+  <li><b>Repository:</b> GitHub (link on the cover). Both members (Ali Ahmad and Iqrar ur Rehman) commit to <code>main</code>; each commit covers one part of the project.
+      Feature branches and pull requests were not used; we list them as future work.</li>
+  <li><b>Commit messages</b> describe the change in the imperative (for example “Add frontend pages and assets”, “Add tests”, “Add documentation and README”).</li>
   <li><b>No secrets committed:</b> configuration lives in <code>.env</code>, which is git-ignored. <code>.env.example</code> lists every variable without values.
       <code>node_modules/</code>, uploaded receipts and backups are also ignored.</li>
   <li><b>Reproducible setup:</b> with MongoDB running, <code>npm install</code> → <code>npm start</code> creates the collections, validation rules and indexes and loads the sample data automatically;
       <code>npm run create-admin</code> makes the first admin; <code>npm test</code> runs the test suite. Full steps are in the README.</li>
-  <li><b>Deployment:</b> Render builds from the GitHub repository on every push to <code>main</code> using <code>render.yaml</code>; the database is a MongoDB Atlas cluster whose connection string is set in the Render dashboard.</li>
+  <li><b>Deployment:</b> the site runs on a team member's computer (Node.js + MongoDB Community Server) and is published at a public HTTPS address with a Cloudflare Tunnel (<code>cloudflared tunnel --url http://localhost:5173</code>); the address changes when the tunnel restarts. For permanent hosting, <code>render.yaml</code> deploys the same code to Render with a MongoDB Atlas database (steps in the README).</li>
 </ul>
 
 <h2>6. Contribution table</h2>
