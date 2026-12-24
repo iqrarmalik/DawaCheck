@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DawaCheck — Implementation Report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink: #12333b; --muted: #56696f; --teal: #087c70; --line: #dfe8e4; --soft: #eef7f3; }
+  * { box-sizing: border-box; }
+  body { font-family: "DM Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.15; }
+  h2 { font-size: 13.5pt; color: var(--teal); margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1.5px solid var(--line); }
+  h3 { font-size: 10.8pt; margin: 10px 0 4px; }
+  p { margin: 0 0 6px; }
+  ul { margin: 2px 0 6px; padding-left: 17px; }
+  li { margin: 1px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f2f6f4; padding: 0 3px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 8.9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 700; }
+  .cover { border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+  .cover small { color: var(--muted); display: block; }
+  .meta { font-size: 9.2pt; color: var(--muted); margin-top: 6px; }
+  .meta b { color: var(--ink); }
+  .badge { background: var(--teal); color: #fff; border-radius: 10px; padding: 10px 14px; font-weight: 700; text-align: center; font-size: 10pt; }
+  .shots { display: grid; gap: 8px; margin: 6px 0; }
+  .shots.two { grid-template-columns: 1fr 1fr; }
+  .shots.three { grid-template-columns: 1fr 1fr 1fr; }
+  figure { margin: 0; break-inside: avoid; }
+  figure img { width: 100%; display: block; max-height: 165px; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { font-size: 8.2pt; color: var(--muted); margin-top: 3px; }
+  .mobile img { max-height: 250px; object-fit: cover; object-position: top; }
+  .note { background: var(--soft); border-left: 3px solid var(--teal); padding: 6px 9px; font-size: 9pt; margin: 6px 0; border-radius: 4px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .page-break { break-before: page; }
+  .schema { font-family: Consolas, "Courier New", monospace; font-size: 7.9pt; line-height: 1.35; background: #f7faf8; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; white-space: pre; margin: 4px 0 8px; }
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <small>CS344 Web Engineering · Semester Project · Implementation Report</small>
+    <h1>DawaCheck — Medicine Price and Generic Alternative Finder</h1>
+    <div class="meta"><b>Team:</b> Ali Ahmad (504418) · Iqrar ur Rehman (510188) &nbsp;|&nbsp; <b>Instructor:</b> Naeema Asif</div>
+    <div class="meta"><b>Repository:</b> ______________________________________ &nbsp;|&nbsp; <b>Live site:</b> ______________________________</div>
+  </div>
+  <div class="badge">Node.js · Express<br/>MongoDB · Leaflet<br/>English / اردو</div>
+</div>
+
+<h2>1. Project recap</h2>
+<p>Patients in Pakistan often pay more than they need to for medicine. The same active ingredient is sold under many brands at very
+different prices, the regulated maximum retail price (MRP) set by DRAP is hard to check at the counter, and during shortages people
+go from pharmacy to pharmacy. <b>DawaCheck</b> is a free, neutral, bilingual website that answers three questions in one place:
+<i>What should this medicine cost? Is there a cheaper equivalent? Where is it in stock?</i></p>
+<ul>
+  <li><b>Search</b> by brand or active ingredient, with autocomplete that tolerates spelling mistakes (“paracetmol”).</li>
+  <li><b>Medicine page</b> showing the MRP with its source and date, and <b>exact-match equivalents</b> (same ingredient, strength and
+      form) sorted by price per unit, with savings in rupees and percent and a “consult your doctor” warning (stronger for NTI drugs).</li>
+  <li><b>Pharmacy map</b> (Leaflet + OpenStreetMap) with time-stamped community stock reports that fade after 24 h and disappear after 72 h,
+      confirmations that raise confidence, and a verified badge for licensed pharmacists.</li>
+  <li><b>Accounts</b> with email OTP verification, sign-in by email or phone, saved medicines with price-change emails and restock alerts.</li>
+  <li><b>Overcharge reports</b> with an optional receipt photo (location metadata removed), moderated by admins and published as anonymised city statistics.</li>
+  <li><b>Admin console</b>: monthly DRAP price upload by CSV (preview, then apply), medicine/pharmacy/guide management, pharmacist approval,
+      report moderation, user roles, and an email outbox.</li>
+</ul>
+<p>All 17 functional requirements of our SRS (FR-01 to FR-17) are implemented. The 13 non-functional requirements are met and
+measured; details are in <code>docs/REQUIREMENTS.md</code>. The interface keeps the design system of our Assignment 2 prototype.</p>
+
+<h2>2. Technology stack</h2>
+<table>
+  <tr><th style="width:18%">Layer</th><th style="width:32%">Technology</th><th>Why we chose it</th></tr>
+  <tr><td>Front end</td><td>HTML5, CSS3 (one external stylesheet), vanilla JavaScript ES modules, hash-based routing</td><td>Continues the Assignment 2 prototype with no build step; semantic landmarks and ARIA for accessibility; right-to-left layout for Urdu.</td></tr>
+  <tr><td>Back end</td><td>Node.js 22, Express 4</td><td>One language across the stack; small, well-documented web framework that both of us can explain.</td></tr>
+  <tr><td>Database</td><td>MongoDB (Community Server locally, Atlas in the cloud) with the official <code>mongodb</code> driver</td><td>Documents match the JSON the API sends, so there is no mapping layer; aggregation pipelines compute statistics; the same code runs on a laptop and on a free Atlas cluster.</td></tr>
+  <tr><td>Map</td><td>Leaflet 1.9 + OpenStreetMap tiles</td><td>Free and open, no API key, works well on phones.</td></tr>
+  <tr><td>Email</td><td>Nodemailer (any SMTP provider)</td><td>OTP codes, price and restock alerts; in development emails are printed and listed in the admin outbox.</td></tr>
+  <tr><td>Security</td><td>helmet, bcryptjs, multer</td><td>Security headers and Content-Security-Policy; password hashing; size-limited uploads.</td></tr>
+  <tr><td>Testing</td><td>node:test, Playwright, Lighthouse, autocannon</td><td>API and unit tests on a temporary MongoDB database; browser checks; performance and accessibility audits; load test.</td></tr>
+  <tr><td>Hosting</td><td>Render web service + MongoDB Atlas (<code>render.yaml</code>)</td><td>HTTPS by default, deploys from GitHub; the database URL is a setting, so any Node 22 host works.</td></tr>
+</table>
+<p style="font-size:8.8pt;color:var(--muted)">Libraries are cited in the README. Fonts: Plus Jakarta Sans, DM Sans, Noto Naskh Arabic (Google Fonts). Map data © OpenStreetMap contributors.</p>
+
+<h2>3. Front-end screenshots</h2>
+<div class="shots two">
+  <figure><img src="img/home.png" alt="Home page" /><figcaption>Home — search with autocomplete and the example comparison.</figcaption></figure>
+  <figure><img src="img/search.png" alt="Search results" /><figcaption>Search results with filters (ingredient, category, form) and sorting.</figcaption></figure>
+  <figure><img src="img/medicine.png" alt="Medicine page" /><figcaption>Medicine page — equivalents by price per unit, savings, and the safety notice.</figcaption></figure>
+  <figure><img src="img/stats.png" alt="Statistics" /><figcaption>Statistics — monthly overcharge reports by city (with a table view).</figcaption></figure>
+  <figure><img src="img/dashboard.png" alt="Dashboard" /><figcaption>User dashboard — saved medicines, cheaper options, price alerts.</figcaption></figure>
+  <figure><img src="img/admin.png" alt="Admin console" /><figcaption>Admin console — progress against the proposal's success metrics.</figcaption></figure>
+</div>
+<div class="shots three">
+  <figure class="mobile"><img src="img/mobile_medicine.png" alt="Mobile medicine page" /><figcaption>Phone (390 px): medicine page.</figcaption></figure>
+  <figure class="mobile"><img src="img/mobile_home_ur.png" alt="Urdu home page" /><figcaption>Phone: Urdu, right-to-left.</figcaption></figure>
+  <figure class="mobile"><img src="img/mobile_search.png" alt="Mobile search" /><figcaption>Phone: search results.</figcaption></figure>
+</div>
+
+<h2>4. Dynamic features and database</h2>
+<p>Every page reads from or writes to the database through a JSON API (<code>/api/...</code>). Each request passes through
+security middleware, then server-side validation, then MongoDB queries built from the validated values. The main dynamic features:</p>
+<table>
+  <tr><th style="width:24%">Feature</th><th style="width:40%">What happens on the server</th><th>Collections</th></tr>
+  <tr><td>Search and autocomplete</td><td>Case-insensitive, regex-escaped match on brand, ingredient and category; if nothing matches, a Damerau–Levenshtein fuzzy match suggests “did you mean”. Each search is logged for the hit-rate metric.</td><td>medicines, search_logs</td></tr>
+  <tr><td>Equivalents and savings</td><td>Same <code>match_key</code> (ingredient + strength + form), sorted by <code>mrp / pack_size</code> in an aggregation pipeline; savings per pack, percent and per month.</td><td>medicines, price_history</td></tr>
+  <tr><td>Accounts with OTP</td><td>bcrypt password; 6-digit code stored hashed (15 min, 5 tries); session token stored as SHA-256.</td><td>users, otp_codes, sessions</td></tr>
+  <tr><td>Stock reports and map</td><td>Validated insert; at most 10 reports per user per hour; confirmations; reports filtered by age (24 h fade, 72 h hide); restock emails.</td><td>stock_reports, report_confirmations, pharmacies, restock_alerts</td></tr>
+  <tr><td>Overcharge reports</td><td>Price must exceed MRP; receipt checked by file signature, metadata stripped, stored privately; admin approval feeds statistics.</td><td>overcharge_reports</td></tr>
+  <tr><td>Saved lists and alerts</td><td>Price change from an admin edit or CSV import emails everyone who saved the medicine.</td><td>saved_medicines, email_outbox</td></tr>
+  <tr><td>Admin CRUD and CSV import</td><td>Create/read/update/delete medicines, pharmacies, guides; CSV preview validates every row before anything is saved.</td><td>medicines, pharmacies, guides, csv_imports, users</td></tr>
+</table>
+<div class="cols">
+<div>
+<h3>Database: MongoDB collections (main fields)</h3>
+<div class="schema">users { id, name, email (unique), phone, city,
+        password_hash, role: user|pharmacist|admin,
+        pharmacy_id → pharmacies, email_verified,
+        suspended, lang }
+sessions { token_hash (unique), user_id,
+           expires_at (TTL index) }
+otp_codes { id, user_id, purpose, code_hash,
+            attempts, expires_at, used_at }
+medicines { id, slug (unique), brand, ingredient,
+            strength, form, pack_size, unit, mrp,
+            manufacturer, category, nti, price_source,
+            price_updated, is_sample, match_key,
+            name_key (unique) }
+price_history { id, medicine_id, old_mrp, new_mrp,
+                source, changed_at }
+pharmacies { id, name, city, area, address,
+             lat, lng, verified }
+stock_reports { id, medicine_id, pharmacy_id,
+                user_id, status: in|out, note,
+                by_pharmacist, moderation, created_at }
+report_confirmations { report_id, user_id } (unique)
+overcharge_reports { id, medicine_id, pharmacy_id,
+     user_id, price_paid, mrp_at_time,
+     purchase_date, receipt_file, status }
+saved_medicines { user_id, medicine_id, price_alerts }
+restock_alerts { id, user_id, medicine_id, city }
+pharmacist_applications { id, user_id,
+     pharmacy_id, license_number, status }
+guides { id, slug (unique), title/excerpt/body
+         _en and _ur, published }
++ search_logs, feedback, email_outbox,
+  csv_imports, counters (numeric ids)</div>
+</div>
+<div>
+<h3>Relationships</h3>
+<ul>
+  <li>A <b>user</b> has many sessions, OTP codes, stock and overcharge reports, saved medicines and restock alerts.</li>
+  <li>Documents refer to each other by numeric <code>id</code> fields; lists fetch the referenced documents with one <code>$in</code> query, statistics use <code>$lookup</code>.</li>
+  <li>A <b>medicine</b> has many price-history entries and reports. Equivalents are found by query, not stored, so they can never be out of date.</li>
+  <li>A <b>pharmacy</b> has many reports. A verified pharmacist user links to one pharmacy.</li>
+  <li>A <b>stock report</b> has many confirmations; its confidence = 1 + confirmations (+2 if from a verified pharmacist).</li>
+  <li><code>$jsonSchema</code> rules and unique indexes make MongoDB reject malformed or duplicate documents.</li>
+</ul>
+<h3>Server-side validation</h3>
+<p>One <code>validate()</code> helper checks type, length, allowed values and dates on every endpoint and returns a message per
+field (HTTP 400), which the browser shows next to the right input. Examples: price paid must be above the MRP; purchase date
+cannot be in the future; CSV rows are checked one by one with line numbers.</p>
+<h3>Security in brief</h3>
+<ul>
+  <li>bcrypt passwords; HttpOnly SameSite session cookies; CSRF header check.</li>
+  <li>Validated plain values in every query, so MongoDB operators cannot be injected; escaping plus a Content-Security-Policy (XSS).</li>
+  <li>Role checks on every admin endpoint; rate limits; HTTPS and HSTS in production.</li>
+  <li>Receipt metadata removed; receipts visible only to admins. Nightly backups of every collection, with a restore command.</li>
+</ul>
+</div>
+</div>
+
+<h2>5. Version control</h2>
+<ul>
+  <li><b>Repository:</b> GitHub (link on the cover). Branches per feature (for example <code>feature/search</code>, <code>feature/admin-csv</code>),
+      merged into <code>main</code> through pull requests reviewed by the other member.</li>
+  <li><b>Commit messages</b> describe the change in the imperative (“Add CSV price preview”, “Fix 72-hour report filter”).</li>
+  <li><b>No secrets committed:</b> configuration lives in <code>.env</code>, which is git-ignored. <code>.env.example</code> lists every variable without values.
+      <code>node_modules/</code>, uploaded receipts and backups are also ignored.</li>
+  <li><b>Reproducible setup:</b> with MongoDB running, <code>npm install</code> → <code>npm start</code> creates the collections, validation rules and indexes and loads the sample data automatically;
+      <code>npm run create-admin</code> makes the first admin; <code>npm test</code> runs the test suite. Full steps are in the README.</li>
+  <li><b>Deployment:</b> Render builds from the GitHub repository on every push to <code>main</code> using <code>render.yaml</code>; the database is a MongoDB Atlas cluster whose connection string is set in the Render dashboard.</li>
+</ul>
+
+<h2>6. Contribution table</h2>
+<table>
+  <tr><th style="width:17%">Member</th><th style="width:43%">Main responsibilities</th><th>Key files / features</th></tr>
+  <tr><td><b>Ali Ahmad</b><br/>504418</td>
+      <td>Front end: page layouts and design system, search interface and autocomplete, medicine and comparison pages, pharmacy map,
+          English/Urdu interface and right-to-left layout, mobile design, accessibility fixes, screenshots and Lighthouse audit.</td>
+      <td><code>public/styles.css</code>, <code>public/app.js</code>, <code>public/js/layout.js</code>, <code>suggest.js</code>, <code>i18n.js</code>,
+          <code>pages/home, search, medicine, map, guides, stats, about</code></td></tr>
+  <tr><td><b>Iqrar ur Rehman</b><br/>510188</td>
+      <td>Back end and data: database schema and sample dataset, search and equivalents logic, user accounts and OTP, reports,
+          alerts and emails, admin tools and CSV import, security measures, API and integration tests.</td>
+      <td><code>server/</code> (routes, lib, db), <code>scripts/</code>, <code>tests/</code>, <code>pages/dashboard, reports, pharmacist, admin, auth</code></td></tr>
+  <tr><td><b>Both</b></td><td>Requirements and SRS, API design, code reviews, testing sessions, documentation and the final presentation.</td>
+      <td><code>README.md</code>, <code>docs/</code></td></tr>
+</table>
+
+<h2>7. Testing and results</h2>
+<table>
+  <tr><th style="width:30%">Check</th><th>Result</th></tr>
+  <tr><td>Automated tests (<code>npm test</code>)</td><td>30 of 30 pass against MongoDB 8.0: 21 API integration tests mapped to the FRs/NFRs (including MongoDB validation, backup/restore and operator injection), 6 unit tests, 3 translation tests.</td></tr>
+  <tr><td>Browser checks (Playwright)</td><td>All 15 routes at 1366 px and 390 px with no JavaScript errors or horizontal scrolling; sign-up, reports, admin, Urdu and keyboard flows.</td></tr>
+  <tr><td>Lighthouse (mobile)</td><td>Accessibility 100 on 6 of 7 pages (96 on the map); performance 92–97; SEO 100; page load (LCP) 2.4–2.8 s.</td></tr>
+  <tr><td>Search speed / load</td><td>About 4.5 ms average per search; 500 concurrent connections handled at about 700 requests/s with a 99th percentile of 949 ms and no errors.</td></tr>
+</table>
+
+<h2>8. Lessons learned</h2>
+<ul>
+  <li><b>Validate on the server, always.</b> Browser checks are for convenience. Our tests send bad data straight to the API, and that found
+      cases the forms never showed (for example, a price paid below the MRP).</li>
+  <li><b>Design for trust, not just for features.</b> Showing every price's source and date, marking sample data clearly, expiring old stock
+      reports and moderating overcharge reports matter more to users than extra features.</li>
+  <li><b>Accessibility needs measuring.</b> Our prototype's light grey text looked fine but failed WCAG contrast. Lighthouse and keyboard-only
+      testing showed this, and a skip link that broke our hash router.</li>
+  <li><b>Right-to-left is more than translation.</b> Urdu needed mirrored layouts and arrows, a suitable font, and fixes for elements
+      that overflowed in the other direction.</li>
+  <li><b>Keep the stack small.</b> Vanilla JavaScript and the plain MongoDB driver (no ORM) meant no build step and no hidden
+      queries, so we could explain every line.</li>
+  <li><b>Next steps:</b> upload the official DRAP price list, send codes by SMS through a gateway, add more cities, and show price trends over time.</li>
+</ul>
+
+</body>
+</html>
