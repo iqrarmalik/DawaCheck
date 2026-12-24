@@ -1,0 +1,32 @@
+{
+  "name": "dawacheck",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "DawaCheck: medicine price and generic alternative finder for Pakistan (Node.js + Express + MongoDB)",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "seed": "node scripts/seed.mjs",
+    "seed:reset": "node scripts/seed.mjs --reset",
+    "demo:refresh": "node scripts/seed.mjs --refresh-activity",
+    "create-admin": "node scripts/create-admin.mjs",
+    "backup": "node scripts/backup.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+    "restore": "node scripts/restore.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "express": "^4.22.3",
+    "helmet": "^9.0.0",
+    "leaflet": "^1.9.4",
+    "mongodb": "^7.10.1",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.7"
+  }
+}

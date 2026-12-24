@@ -1,0 +1,40 @@
+# Render blueprint: a Node web service with a persistent disk for receipt uploads and nightly
+# backups. The database is MongoDB (for example a free MongoDB Atlas cluster): paste its
+# connection string into MONGODB_URI in the Render dashboard. Secrets are never stored here.
+services:
+  - type: web
+    name: dawacheck
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: dawacheck
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: BACKUP_DIR
+        value: /var/data/backups
+      - key: APP_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+    disk:
+      name: dawacheck-data
+      mountPath: /var/data
+      sizeGB: 1
