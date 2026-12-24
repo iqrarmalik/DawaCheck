@@ -117,6 +117,9 @@ must never be committed. The important ones:
 - **Repository:** https://github.com/iqrarmalik/DawaCheck
 - **Live site:** https://spin-ran-luis-testimonials.trycloudflare.com
 
+> **Note for the instructor:** the live link is a temporary Cloudflare Tunnel address. If it does not open,
+> please email us and we will send you a new link right away.
+
 The live site runs on a team member's computer (Node.js + MongoDB Community Server) and is published at a public
 HTTPS address with a free **Cloudflare Tunnel**. It works while that computer is on. The address changes each time
 the tunnel restarts; to publish your own copy:
